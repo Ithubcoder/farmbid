@@ -1,0 +1,76 @@
+.auction-layout {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.auction-info { min-width: 0; }
+
+.bid-history-panel {
+  position: sticky;
+  top: 90px;
+  max-height: calc(100vh - 120px);
+  overflow-y: auto;
+}
+
+.auction-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+  padding: 20px;
+  background: var(--color-surface-2);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+}
+
+.auction-meta-item { display: flex; flex-direction: column; gap: 4px; }
+.auction-meta-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); }
+.auction-meta-value { font-size: 15px; font-weight: 600; color: var(--text-secondary); }
+
+.highest-bid-display {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(16, 185, 129, 0.1));
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  text-align: center;
+  transition: background 0.5s, box-shadow 0.3s;
+}
+
+.highest-bid-amount {
+  font-family: var(--font-heading);
+  font-size: 42px;
+  font-weight: 800;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Flash green when a new bid arrives via WebSocket */
+@keyframes newBidFlash {
+  0%   { background: rgba(16, 185, 129, 0.35); box-shadow: 0 0 24px rgba(16, 185, 129, 0.4); }
+  60%  { background: rgba(16, 185, 129, 0.15); box-shadow: 0 0 12px rgba(16, 185, 129, 0.2); }
+  100% { background: linear-gradient(135deg, rgba(59,130,246,0.1), rgba(16,185,129,0.1)); box-shadow: none; }
+}
+
+.bid-flash {
+  animation: newBidFlash 1.2s ease-out forwards;
+}
+
+/* Top bid row flash */
+.bid-item.bid-flash {
+  animation: newBidFlash 1s ease-out forwards;
+}
+
+@media (max-width: 900px) {
+  .auction-layout {
+    grid-template-columns: 1fr;
+  }
+  .bid-history-panel {
+    position: static;
+    max-height: 400px;
+  }
+}
+
